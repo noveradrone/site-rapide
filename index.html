@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#12382f">
+<title>Inventaire 2027</title>
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="barre" hidden>
+  <button id="retour" class="lien" hidden>‹ Accueil</button>
+  <strong id="titreBarre">Inventaire 2027</strong>
+  <button id="etat" class="etat" title="Envoyer maintenant"></button>
+</header>
+<p id="alerte" role="alert" hidden></p>
+
+<main>
+  <section id="v-connexion" hidden>
+    <h1>Inventaire 2027</h1>
+    <form id="formConnexion">
+      <label>Prénom <input id="prenom" autocomplete="given-name" maxlength="40" required></label>
+      <label>Code d’accès <input id="acces" type="password" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" required></label>
+      <p id="erreurConnexion" class="erreur" role="alert"></p>
+      <button class="principal">Entrer</button>
+    </form>
+  </section>
+
+  <section id="v-accueil" hidden>
+    <p class="qui">Bonjour <b id="quiPrenom"></b> <button id="changer" class="lien">Changer</button></p>
+    <button id="btnScanner" class="geant">Scanner</button>
+    <div class="duo">
+      <button id="btnManuel">Taper un code</button>
+      <button id="btnSansCode">Sans code-barres</button>
+    </div>
+    <h2>Mes derniers scans</h2>
+    <ul id="liste"></ul>
+    <button id="btnTableau" class="large">Tableau final</button>
+  </section>
+
+  <section id="v-scan" hidden>
+    <div id="cadre"><video id="video" playsinline muted autoplay></video><div id="viseur"></div></div>
+    <p id="aideScan" aria-live="polite">Placez le code-barres dans le cadre</p>
+    <div class="duo">
+      <button id="btnManuel2">Taper un code</button>
+      <button id="btnSansCode2">Sans code-barres</button>
+    </div>
+  </section>
+
+  <section id="v-manuel" hidden>
+    <form id="formManuel">
+      <label>Code-barres <input id="codeManuel" inputmode="numeric" autocomplete="off" maxlength="80" required></label>
+      <p id="erreurManuel" class="erreur" role="alert"></p>
+      <button class="principal">Continuer</button>
+    </form>
+  </section>
+
+  <section id="v-fiche" hidden>
+    <p id="ficheCode"></p>
+    <label for="nom">Nom de l’article</label>
+    <input id="nom" autocomplete="off" maxlength="120" enterkeyhint="done">
+    <p id="infoNom" aria-live="polite"></p>
+    <div id="suggestions"></div>
+    <p id="dejaCompte" hidden></p>
+    <div class="qte"><span id="libelleQte">Quantité</span><output id="qte">1</output></div>
+    <div id="clavier"></div>
+    <button id="valider" class="principal">Valider</button>
+    <button id="supprimer" class="danger" hidden>Supprimer ce scan</button>
+  </section>
+
+  <section id="v-tableau" hidden>
+    <p id="infoTableau" role="status"></p>
+    <div class="duo">
+      <button id="imprimer" disabled>Imprimer (A4)</button>
+      <button id="csv" disabled>Fichier Excel (CSV)</button>
+    </div>
+    <div id="pages"></div>
+  </section>
+</main>
+<p id="toast" role="status" hidden></p>
+
+<script src="config.js"></script>
+<script src="vendor/zxing-reader.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
